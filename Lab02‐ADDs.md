@@ -22,4 +22,30 @@ Step 3: Promotion
 -Move forward leaving the rest as it is. 
 
 Step 4: 
+-When you've rebooted the computer, you'll log back in as the Domain Administrator. Also, the DNS server will change to 127.0.0.1 which is for the ad01 server.
+-To add the DNS server, click on the DNS tab and right-click on your server
+-Select ad01-firstname.firstname.local -> Forward Lookup Zones -> right-click firstname.local -> "New Host"
+- Enter the following information: host: fw01-firstname, Fully Qualified Domain Name: fw01-firstname.firstname.local, IP: 10.0.5.2, select "Create an associated pointer record"
+-Right-click on Reverse Lookup Zones -> "New Zone"
+-Set the Network ID as: 10.0.5.x and then go through with default options
+-Right-click on ad01-firstname -> Properties
+-Uncheck "Update associated pointer record", apply it, recheck it, apply once again. Do the same for fw01.
+-In order for it to show up in your reverse lookup zone refresh it.
+
+Step 5: 
+-Select AD DS -> right-click the server -> Active Directory Users and Computers
+-Select firstname.local -> right-click Users -> New -> User
+-Input the following: yourfirstname, yourlastname, fullname (adm), user logon name as: firstname.lastname-adm
+-Create a password -> uncheck "User must change password at next logon" & check "Password never expires"
+-Right-click on the adm-user -> Add to a group -> write "Domain Admins" -> select Check Names
+-Add a non-privileged user
+
+Step 6: 
+-Log in to wks01 and set the DNS to 10.0.5.5
+-Open up Powershell/CMD and test out the following: hostname. whoami, ping fw01-firstname, nslookup 10.0.5.2, nslookup fw01-firstname.firstname.local, ping fw01-firstname.firstname.local, ping firstname.local
+-Change the name of the domain: open up control panel -> System and Security -> System -> "Rename this PC" -> "wks01-firstname' -> domain: firstname
+-You'll be prompted to sign in with your adm account you've created earlier, sign in and restart wks01
+-Now you're part of the domain
+
+
 
