@@ -24,3 +24,8 @@ Step 3: Remote Access from ad01
 
 -Step 4: Getting around and sudo
 -Log back into your dhcp server and run the commands instructed in the lab providing screenshots. 
+
+Step 5: New Linux commands
+-"head -n [X] [filename]": shows the first x lines of a file
+-"tail -n [X] [filename]": shows the last x lines of a file, this is very useful for reading logs
+-"wc -l [filename]": counts the number of lines in a file
